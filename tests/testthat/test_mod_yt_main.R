@@ -21,6 +21,16 @@ mock_metadata <- list(
   payment_type = c("Cash", "Credit")
 )
 
+mock_config <- list(
+  colours = list(
+    theme = list(primary_accent = "#00539F"),
+    icons = list(taxi = "#FFC107")
+  ),
+  ui_values = list(
+    pi_level = c("Day", "Week", "Month")
+  )
+)
+
 # ==============================================================================
 # 2. TESTS
 # ==============================================================================
@@ -40,7 +50,7 @@ test_that("mod_yellow_taxis_main_server processes inputs, splits, and KPIs corre
       data_version  = mock_data_version,
       start_date    = mock_start_date,
       end_date      = mock_end_date,
-      config        = list()
+      config        = mock_config
     ),
     expr = {
       session$setInputs(
@@ -72,10 +82,16 @@ test_that("mod_yellow_taxis_main_server processes inputs, splits, and KPIs corre
       expect_true("Vendor" %in% names(chart_data_vendor_valid))
       expect_equal(chart_data_vendor_valid$total_value[chart_data_vendor_valid$Vendor == "VTS"], 2)
       expect_equal(chart_data_vendor_valid$total_value[chart_data_vendor_valid$Vendor == "CMT"], 3)
+
+
+      # Test "Total Distance" branch and full chart render
+      session$setInputs(rb_journeys_or_passengers = "Total Distance")
+      chart_data_dist <- rv_main_chart_filtered_data()
+      expect_equal(sum(chart_data_dist$total_value, na.rm = TRUE), 25)
+      expect_true(!is.null(output$po_tripVolumesOverTime))
     }
   )
 })
-
 
 test_that("mod_yellow_taxis_main_server tryCatch safely handles data failures", {
   # 1. Create a sabotaged reactive that simulates a fatal pipeline error
