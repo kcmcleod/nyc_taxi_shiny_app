@@ -156,6 +156,10 @@ jobs:
       - name: Restore renv environment
         uses: r-lib/actions/setup-renv@v2
         
+      - name: Install rsconnect
+        run: install.packages("rsconnect")
+        shell: Rscript {0}
+        
       - name: Inject AWS Credentials into .Renviron
         run: |
           echo "AWS_ACCESS_KEY_ID=${{ secrets.AWS_ACCESS_KEY_ID }}" >> .Renviron
