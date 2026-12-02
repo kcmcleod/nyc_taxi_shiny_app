@@ -196,6 +196,7 @@ jobs:
                 "www"
               ),
               appName = "nyc_taxi_shiny_app", 
+              dependencyResolution = "library",
               forceUpdate = TRUE
             )
           '
