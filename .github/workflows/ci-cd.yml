@@ -193,8 +193,7 @@ jobs:
                 "config",
                 "app_data",
                 "R",
-                "www",
-                "data"
+                "www"
               ),
               appName = "nyc_taxi_shiny_app", 
               forceUpdate = TRUE
